@@ -103,6 +103,10 @@ Die Vorlagen liegen unter [`examples/custom_sentences/de/brainstorm.yaml`](https
 ## iPhone: Kurzbefehl mit Siri, Action-Taste oder Rückseite
 Der schnellste Weg vom iPhone: auslösen, sprechen, fertig, ganz ohne eine App zu öffnen. Voraussetzung ist die Home Assistant Companion-App.
 
+<a href="https://github.com/nukleuz80/ha_brainstorm/releases/download/v1.20.7/brainstorm-iphone.mp4"><img src="https://raw.githubusercontent.com/nukleuz80/ha_brainstorm/main/docs/video/poster-iphone.jpg" width="480" alt="Video"></a>
+
+> 🎬 **Lieber zuschauen?** Das [iPhone-Video](https://github.com/nukleuz80/ha_brainstorm/blob/main/docs/videos.md#iphone-kurzbefehl) baut den Kurzbefehl Schritt für Schritt.
+
 1. Lege in der App **Kurzbefehle** einen neuen Kurzbefehl namens **Brainstorm** an. Der Name ist auch dein Siri-Satz.
 2. Füge **Text diktieren** hinzu, Sprache **Deutsch**, Hören stoppen **Nach einer Pause**.
 3. Füge von **Home Assistant** die Aktion **Aktion ausführen** hinzu und wähle **Idee hinzufügen** (`brainstorm.add_idea`).
