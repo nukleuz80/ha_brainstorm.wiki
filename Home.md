@@ -9,6 +9,8 @@
 
 </div>
 
+🎬 **Brainstorm in einer Minute:** [Teaser ansehen (DE)](https://github.com/nukleuz80/ha_brainstorm/releases/download/v1.20.7/brainstorm-teaser.mp4) · **Brainstorm in one minute:** [watch the teaser (EN)](https://github.com/nukleuz80/ha_brainstorm/releases/download/v1.20.7/brainstorm-teaser-en.mp4)
+
 | 🇩🇪 Deutsch | 🇬🇧 English |
 | :--- | :--- |
 | **Einstieg** | **Getting started** |

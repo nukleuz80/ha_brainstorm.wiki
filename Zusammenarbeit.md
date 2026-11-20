@@ -1,5 +1,7 @@
 🏠 [Start](Home) · 🇬🇧 [English version](Collaboration)
 
+> 🎬 **Lieber zuschauen?** Das [Video zur Privatsphäre](https://github.com/nukleuz80/ha_brainstorm/blob/main/docs/videos.md#privatsphäre-freigaben--ki-backlog) zeigt Hauptbenutzer, Freigaben und das KI-Backlog in zwei Minuten.
+
 ## 👥 Privatsphäre & Freigaben
 
 Standardmäßig sehen alle Benutzer deines Home Assistant alle Einträge. Unter **Brainstorm Hub ➔ Konfigurieren ➔ Privatsphäre & Benutzer** kannst du das ändern. Wähle dabei einen **Hauptbenutzer**, dem alle vorhandenen Einträge gehören.

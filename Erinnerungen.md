@@ -1,5 +1,7 @@
 🏠 [Start](Home) · 🇬🇧 [English version](Reminders)
 
+> 🎬 **Lieber zuschauen?** Das [Erinnerungsvideo](https://github.com/nukleuz80/ha_brainstorm/blob/main/docs/videos.md#erinnerungen--benachrichtigungen) zeigt Termine, Ansagen, Orte und Ruhezeiten in gut drei Minuten.
+
 Brainstorm erinnert dich von selbst an fällige Einträge, und zwar über die Dienste, die du in Home Assistant ohnehin eingerichtet hast. Alles ist optional und läuft lokal.
 
 **Termin festlegen**
