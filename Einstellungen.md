@@ -54,6 +54,8 @@ Du findest sie unter [**Einstellungen ➔ Geräte & Dienste ➔ Brainstorm Hub �
 | Intelligente Text-Optimierung (Grammatik, Groß-/Kleinschreibung, Infinitiv) | Korrigiert Groß-/Kleinschreibung und Grammatik neuer Ideen und entfernt Füllwörter. |
 | Datum aus gesprochenem Text als Termin übernehmen | Ein gesprochenes „morgen“ oder „am 25.11.“ wandert aus dem Text in den Termin. Ein Termin löst zu dieser Zeit eine Erinnerung aus, ohne Uhrzeit um 9 Uhr. |
 | Mehrere Artikel als einzelne Einträge anlegen | Auf einer Einkaufsliste wird ein gesprochenes „Butter, Eier und Milch“ zu drei Einträgen, die du einzeln abhaken und an Bring! schicken kannst. Als Einkaufsliste gilt die Bring!-Kategorie, eine eigene Kategorie, zu der der Name der Einkaufsliste führt (etwa *Einkauf*), und jede Notiz, deren Satz die Einkaufsliste nennt. Paare wie „Salz und Pfeffer“ bleiben ein Artikel, ein Dezimalkomma wie „1,5 kg“ trennt nicht, und getippte Notizen, Notizen mit Termin und Unteraufgaben werden nie aufgeteilt. Standardmäßig an. |
+| Kategorien aus verschobenen Notizen lernen | Verschiebst du eine Notiz von Hand in eine andere Kategorie, merkt sich Brainstorm ihre Wörter (ohne Füllwörter wie „noch“ oder „bitte“). Eine neue Notiz mit diesen Wörtern landet dann gleich dort; ein gelerntes Wort zählt doppelt so viel wie ein eingebautes Stichwort, ein genannter Kategoriename bleibt aber stärker. Wer zuletzt verschiebt, gewinnt. Ein Verschieben in die Inbox oder die Standard-Kategorie vergisst die Wörter wieder. Gemerkt werden höchstens 500 Wörter, die ältesten fallen zuerst heraus. Der Satz-Tester zeigt „gelernte Wörter“, wenn sie den Ausschlag gaben. Ausschalten vergisst alles Gelernte. Standardmäßig an. |
+| Notizen nicht doppelt anlegen | Steht eine Notiz schon offen in derselben Kategorie, etwa „Milch“ auf der Einkaufsliste, legt Brainstorm sie nicht noch einmal an, sondern holt die vorhandene nach oben. Groß-/Kleinschreibung, Satzzeichen und Tags zählen nicht. Bei „Butter und Milch“ kommt nur die Butter neu dazu. Alexa sagt dann „Milch steht schon unter Einkauf“, die Listenkarte zeigt einen Hinweis. Unteraufgaben, Notizen mit Termin oder Beschreibung und Einträge aus Bring!, To-do-Listen und Automatik-Regeln werden immer angelegt; Notizen, die du nicht bearbeiten darfst, zählen nicht. Standardmäßig an. |
 | Eigene Begriffe für gesprochenen Text | Ein Begriff pro Zeile, zum Beispiel Lenia, oder eine Korrektur, zum Beispiel fehler = Richtig. Namen von Personen und Kategorien sind automatisch bekannt. |
 | Ideen automatisch als Markdown exportieren | Schreibt bei jeder Änderung pro Kategorie eine Markdown-Datei in den unten genannten Ordner. |
 | Dateipfad für Markdown-Dateien | Ordner für die Markdown-Dateien, zum Beispiel /config/brainstorm. |
@@ -267,6 +269,20 @@ Seit v1.13.18. Erscheint, wenn [Battery Notes](https://github.com/andrew-codechi
 
 - **Bring!-Knopf in der Karte:** In der Kategorie der Batterie-Aufgaben zeigt die Karte *🛒 Batterien auf Bring!*. Der Knopf setzt z. B. *Batterien AA* mit *4×* auf die Standardliste; Typen, die dort schon offen sind, bleiben weg. Dasselbe macht die Aktion `brainstorm.batteries_to_bring` (optional mit `list`).
 - Nur Geräte, für die Battery Notes einen Batterietyp kennt, zählen mit.
+
+### Brainstorm › 🔗 Verbundene Integrationen › 🍲 Mealie
+
+Seit v1.28.0. Erscheint, wenn die [Mealie-Integration](https://www.home-assistant.io/integrations/mealie/) eingerichtet ist. Brainstorm übernimmt den Essensplan als Notiz *Essensplan 23.11. – 29.11.*: jedes Gericht wird eine Unteraufgabe wie *24.11. · Lasagne* mit Portionen und Rezeptschritten in der Beschreibung, seine Zutaten Unteraufgaben darunter. Mealie selbst bleibt unverändert.
+
+| Feld | Was es bewirkt |
+| :--- | :--- |
+| Tage | Wie viele Tage ab heute der Essensplan umfasst, 1 bis 14 (Standard 7). |
+| Kategorie | Wohin der Essensplan kommt; ohne Angabe die Standard-Kategorie. Die Bring-Kategorie wird nicht angeboten, weil ihre Notizen nicht an Bring! geschickt werden können. |
+| Essensplan jetzt übernehmen | Einmalig beim Speichern: liest den Essensplan und legt ihn an. |
+
+- **Zutaten auf Bring!:** Wie bei jedem Rezept schickt 🛒 an einem Gericht seine Zutaten auf eine Bring-Liste.
+- **Automatisch jede Woche:** Die Aktion `brainstorm.import_mealplan` (optional `days`, `category`, `config_entry_id`) lässt sich in eine Automation einbauen, etwa sonntags um 18 Uhr.
+- Gerichte ohne Rezept (nur Titel oder Notiz in Mealie) erscheinen ohne Zutaten.
 
 ### Brainstorm › 🔗 Verbundene Integrationen › 💬 WhatsApp
 

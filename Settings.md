@@ -54,6 +54,8 @@ Find these under [**Settings ➔ Devices & Services ➔ Brainstorm Hub ➔ Confi
 | Smart Text Optimization (grammar, capitalization, infinitive formatting) | Corrects capitalization and grammar of new ideas and removes filler words. |
 | Take dates from spoken text as a due date | A spoken "tomorrow" or "on 25.11." moves out of the text and becomes a due date. A due date leads to a reminder at that time, without a time of day at 09:00. |
 | Split several items into separate entries | On a shopping list a spoken "butter, eggs and milk" becomes three entries, so each can be ticked off and sent to Bring! on its own. A shopping list is the Bring! category, a category of your own that the name of the shopping list leads to (such as *Einkauf*), or any note whose sentence names the shopping list. Pairs like "salt and pepper" stay one item, a decimal comma like "1,5 kg" does not split, and typed notes, notes with a due date and subtasks are never split. On by default. |
+| Learn categories from moved notes | When you move a note to another category by hand, Brainstorm remembers its words (without filler words like "please" or "maybe"). A new note with these words then lands there right away; a learned word counts twice as much as a built-in keyword, but a category name in the sentence still wins. The latest move wins. Moving a note to the Inbox or the default category forgets its words again. At most 500 words are kept, the oldest go first. The sentence tester shows "learned words" when they decided. Turning this off forgets everything learned. On by default. |
+| Do not add a note twice | If a note is already open in the same category, like "Milk" on the shopping list, Brainstorm does not add it again but moves the existing one to the top. Case, punctuation and tags do not count. With "butter and milk" only the butter is added. Alexa then says "Milk is already under Shopping", the list card shows a hint. Subtasks, notes with a due date or description and entries from Bring!, to-do lists and automatic rules are always added; notes you may not edit do not count. On by default. |
 | Own terms for spoken text | One term per line, for example Lenia, or a correction, for example fehler = Richtig. Names of people and categories are known automatically. |
 | Auto-export ideas to Markdown files | Writes one Markdown file per category to the folder below whenever ideas change. |
 | File path for Markdown files | Folder for the Markdown files, for example /config/brainstorm. |
@@ -267,6 +269,20 @@ Since v1.13.18. Shown when [Battery Notes](https://github.com/andrew-codechimp/H
 
 - **Bring! button in the card:** in the category of the battery tasks the card shows *🛒 Batteries to Bring!*. It puts e.g. *Batteries AA* with *4×* on the default list; types already open there are left out. The action `brainstorm.batteries_to_bring` does the same (optionally with `list`).
 - Only devices whose battery type Battery Notes knows are counted.
+
+### Brainstorm › 🔗 Connected integrations › 🍲 Mealie
+
+Since v1.28.0. Shown when the [Mealie integration](https://www.home-assistant.io/integrations/mealie/) is set up. Brainstorm takes over the meal plan as a note *Meal plan 11/23 – 11/29*: every meal becomes a subtask like *11/24 · Lasagne* with servings and recipe steps in its description, and its ingredients subtasks below. Mealie itself is not changed.
+
+| Field | What it does |
+| :--- | :--- |
+| Days | How many days from today the meal plan covers, 1 to 14 (7 by default). |
+| Category | Where the meal plan goes; without one the default category. The Bring category is not offered, as its notes cannot be sent to Bring!. |
+| Take over the meal plan now | Once on saving: reads the meal plan and adds it. |
+
+- **Ingredients to Bring!:** Like with any recipe, 🛒 on a meal sends its ingredients to a Bring list.
+- **Every week by itself:** The action `brainstorm.import_mealplan` (optional `days`, `category`, `config_entry_id`) can go into an automation, for example on Sundays at 6 pm.
+- Meals without a recipe (only a title or note in Mealie) appear without ingredients.
 
 ### Brainstorm › 🔗 Connected integrations › 💬 WhatsApp
 
